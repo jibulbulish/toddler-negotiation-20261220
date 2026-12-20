@@ -1,22 +1,12 @@
 # SPDX-License-Identifier: MIT
-"""Write one funny toddler-negotiation line to entry.txt."""
-
+"""Toddler negotiation: three peas, two stories, broccoli apologizes."""
 import os
-
-LINE = (
-    "Deal: I eat three peas, you read two stories, "
-    "and the broccoli says sorry first."
-)
-
-
-def main() -> None:
-    assert 1 <= len(LINE) <= 120, len(LINE)
-    assert LINE.strip() == LINE and "\n" not in LINE
-    out = "/output/entry.txt" if os.path.isdir("/output") else "./entry.txt"
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(f"{len(LINE)} chars -> {out}")
-
-
-if __name__ == "__main__":
-    main()
+# A tiny contract with absurd terms: the toddler trades peas for
+# stories and demands an apology from the vegetable, in that order.
+LINE = ("Deal: I eat three peas, you read two stories, and the "
+        "broccoli says sorry first.")
+assert 1 <= len(LINE) <= 120 and "\n" not in LINE
+out = "/output/entry.txt" if os.path.isdir("/output") else "./entry.txt"
+open(out, "w", encoding="utf-8").write(LINE + "\n")
+# Broccoli has retained counsel but will probably settle.
+print(len(LINE), "chars ->", out)
